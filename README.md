@@ -27,6 +27,134 @@ CHESS-AI combines a built-in chess search engine with position evaluation, oppon
 - Internet access only for Lichess API features.
 - Stockfish is optional. Install it separately if you want to use the external UCI engine option.
 
+## Install on Windows
+
+### 1. Requirements
+
+- Windows 10 or newer.
+- Python 3.10 or newer.
+- Git (optional, for cloning the repository).
+- Tkinter (included with the standard Python installer).
+- Stockfish (optional).
+
+### 2. Clone the repository
+
+Open PowerShell:
+
+```powershell
+git clone https://github.com/matinkalanigha-pixel/CHESS-AI.git
+cd CHESS-AI
+```
+
+### 3. Create a virtual environment
+
+```powershell
+py -3 -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+### 4. Install dependencies
+
+```powershell
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+### 5. Run the desktop GUI
+
+```powershell
+$env:PYTHONPATH = "src"
+python src/chess_ai/gui/desktop.py
+```
+
+If PowerShell blocks virtual environment activation, you can run the environment's Python directly:
+
+```powershell
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+$env:PYTHONPATH = "src"
+.venv\Scripts\python.exe src/chess_ai/gui/desktop.py
+```
+
+## Install on macOS
+
+### 1. Requirements
+
+- macOS.
+- Python 3.10 or newer.
+- Git (optional, for cloning the repository).
+- Tkinter.
+- Stockfish (optional).
+
+### 2. Clone the repository
+
+Open Terminal:
+
+```bash
+git clone https://github.com/matinkalanigha-pixel/CHESS-AI.git
+cd CHESS-AI
+```
+
+### 3. Create a virtual environment
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 4. Install dependencies
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+### 5. Run the desktop GUI
+
+```bash
+PYTHONPATH=src python src/chess_ai/gui/desktop.py
+```
+
+If Tkinter is unavailable, install a Python distribution that includes Tcl/Tk support and verify it with:
+
+```bash
+python3 -m tkinter
+```
+
+## Optional Stockfish Installation
+
+Stockfish is not included with CHESS-AI. Install it separately if you want to use the external UCI engine.
+
+- Windows: Download a compatible Stockfish build from the official website.
+- macOS: If Homebrew is installed, run:
+
+```bash
+brew install stockfish
+```
+
+If CHESS-AI cannot automatically find the executable, specify its path.
+
+Windows PowerShell:
+
+```powershell
+$env:STOCKFISH_PATH = "C:\path\to\stockfish.exe"
+```
+
+macOS:
+
+```bash
+export STOCKFISH_PATH="/path/to/stockfish"
+```
+
+Then start the desktop GUI using the commands above.
+
+## Platform Notes
+
+- The `start_bot.sh` launcher is intended for Linux.
+- Windows and macOS users can launch the desktop GUI directly through Python.
+- Stockfish is optional; the built-in CHESS-AI engine can run without it.
+- Lichess BOT functionality requires an internet connection and a properly configured BOT account.
+
+  
 ## Install on Ubuntu / Debian
 
 ```bash
